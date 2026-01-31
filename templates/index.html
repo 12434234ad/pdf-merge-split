@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF工具</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>PDF工具</h1>
+        
+        <div class="tools">
+            <div class="tool-card">
+                <h2>合并PDF</h2>
+                <form action="/merge" method="post" enctype="multipart/form-data">
+                    <div class="file-input">
+                        <input type="file" name="files" multiple accept=".pdf" required>
+                        <p>选择多个PDF文件进行合并</p>
+                    </div>
+                    <button type="submit">合并PDF</button>
+                </form>
+            </div>
+
+            <div class="tool-card">
+                <h2>分割PDF</h2>
+                <form action="/split" method="post" enctype="multipart/form-data">
+                    <div class="file-input">
+                        <input type="file" name="file" accept=".pdf" required>
+                        <p>选择PDF文件进行分割</p>
+                    </div>
+                    <div class="split-options">
+                        <div class="option-group">
+                            <label>分割方式：</label>
+                            <select name="split_type" id="split_type">
+                                <option value="page">按页数分割</option>
+                                <option value="count">按份数分割</option>
+                            </select>
+                        </div>
+                        <div class="option-group">
+                            <label>分割值：</label>
+                            <input type="number" name="split_value" id="split_value" min="1" value="1">
+                            <span class="hint">（按页数分割时表示每份页数，按份数分割时表示总份数）</span>
+                        </div>
+                    </div>
+                    <button type="submit">分割PDF</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('split_type').addEventListener('change', function() {
+            const splitValue = document.getElementById('split_value');
+            if (this.value === 'page') {
+                splitValue.min = 1;
+                splitValue.value = 1;
+            } else {
+                splitValue.min = 2;
+                splitValue.value = 2;
+            }
+        });
+    </script>
+</body>
+</html> 
